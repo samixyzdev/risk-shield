@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: riskshield
+      POSTGRES_USER: riskshield
+      POSTGRES_PASSWORD: riskshield
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U riskshield"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  trainer:
+    build: .
+    command: sh -c "python -m pipelines.seed_data && python -m pipelines.features && python -m pipelines.train"
+    environment:
+      DB_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./reports:/app/reports
+      - ./out:/app/out
+
+  api:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      DB_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./configs:/app/configs
+
+  monitor:
+    build: .
+    command: python -m pipelines.monitor
+    environment:
+      DB_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./monitoring:/app/monitoring
+      - ./out:/app/out
+
+volumes:
+  pgdata:

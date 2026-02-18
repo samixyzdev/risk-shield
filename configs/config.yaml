@@ -1,0 +1,90 @@
+project:
+  name: riskshield
+  version: "1.0.0"
+
+database:
+  host: ${DB_HOST:-localhost}
+  port: 5432
+  name: riskshield
+  user: riskshield
+  password: riskshield
+
+data:
+  n_transactions: 100000
+  fraud_rate: 0.02
+  start_date: "2024-01-01"
+  end_date: "2024-06-30"
+  n_users: 5000
+
+splits:
+  train_end: "2024-04-01"
+  valid_end: "2024-05-01"
+  # test: everything after valid_end
+
+features:
+  windows:
+    velocity_short: "1 hour"
+    velocity_medium: "24 hours"
+    velocity_long: "7 days"
+    profile_window: "30 days"
+    long_profile_window: "90 days"
+  numeric:
+    - user_txn_count_1h
+    - user_txn_count_24h
+    - user_txn_count_7d
+    - device_txn_count_1h
+    - device_txn_count_24h
+    - device_txn_count_7d
+    - user_distinct_devices_30d
+    - user_avg_amount_30d
+    - user_max_amount_30d
+    - amount_vs_user_avg
+    - card_bin_fraud_rate_30d
+    - email_domain_risk_30d
+    - hour_of_day
+    - day_of_week
+    - amount
+  categorical:
+    - zip_mismatch
+    - new_device_for_user_30d
+    - new_email_domain_for_user_90d
+
+model:
+  baseline:
+    type: logistic_regression
+    C: 1.0
+  xgboost:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 5
+    eval_metric: aucpr
+    early_stopping_rounds: 30
+  calibration:
+    method: isotonic
+    cv: 5
+
+thresholds:
+  # Optimized during training; these are defaults
+  t_review: 0.3
+  t_deny: 0.7
+
+costs:
+  false_negative: 100.0   # missed fraud
+  false_positive: 5.0     # blocked legit
+  review_cost: 2.0        # manual review
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  batch_limit: 1000
+  top_k_reasons: 5
+
+monitoring:
+  psi_threshold: 0.2
+  ks_threshold: 0.1
+  review_rate_alert: 0.15
+  deny_rate_alert: 0.10
+  drift_score_alert: 0.25

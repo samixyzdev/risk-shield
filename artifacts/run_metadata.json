@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-02-16T20:50:34.181327",
+  "git_hash": "unknown",
+  "data_hash": "f4cf1f4e710b",
+  "feature_version": "v1",
+  "model_type": "xgboost_calibrated",
+  "train_size": 50659,
+  "valid_size": 16852,
+  "test_size": 33600,
+  "feature_cols": [
+    "amount",
+    "hour_of_day",
+    "day_of_week",
+    "user_txn_count_1h",
+    "user_txn_count_24h",
+    "user_txn_count_7d",
+    "device_txn_count_1h",
+    "device_txn_count_24h",
+    "device_txn_count_7d",
+    "user_distinct_devices_30d",
+    "user_avg_amount_30d",
+    "user_max_amount_30d",
+    "amount_vs_user_avg",
+    "zip_mismatch",
+    "new_device_for_user_30d",
+    "new_email_domain_for_user_90d",
+    "card_bin_fraud_rate_30d",
+    "email_domain_risk_30d"
+  ]
+}

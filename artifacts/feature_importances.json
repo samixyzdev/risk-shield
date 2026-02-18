@@ -1,0 +1,20 @@
+{
+  "amount": 0.0022612744942307472,
+  "hour_of_day": 0.0007371469400823116,
+  "day_of_week": 0.0008324426016770303,
+  "user_txn_count_1h": 0.05044521018862724,
+  "user_txn_count_24h": 0.0010874990839511156,
+  "user_txn_count_7d": 0.0005019792006351054,
+  "device_txn_count_1h": 0.0930589810013771,
+  "device_txn_count_24h": 0.0,
+  "device_txn_count_7d": 0.007368866819888353,
+  "user_distinct_devices_30d": 0.006751869805157185,
+  "user_avg_amount_30d": 0.0012840847484767437,
+  "user_max_amount_30d": 0.0011992828221991658,
+  "amount_vs_user_avg": 0.0056876009330153465,
+  "zip_mismatch": 0.7703900933265686,
+  "new_device_for_user_30d": 0.05255981534719467,
+  "new_email_domain_for_user_90d": 0.001474616932682693,
+  "card_bin_fraud_rate_30d": 0.001975155435502529,
+  "email_domain_risk_30d": 0.0023841236252337694
+}

@@ -1,0 +1,17 @@
+*.docx
+*.html
+*.pdf
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+artifacts/*.pkl
+artifacts/*.duckdb
+artifacts/*.duckdb.wal
+out/*.parquet
+reports/*.json
+monitoring/*.json
+monitoring/*.md
+.env
